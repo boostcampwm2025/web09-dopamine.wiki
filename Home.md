@@ -35,4 +35,7 @@
   </tr>
 </table>
 
+## 1주차 주간 일정
+<img width="1264" height="703" alt="스크린샷 2025-12-08 오후 10 10 12" src="https://gist.github.com/user-attachments/assets/bc9f0f87-0284-484e-bc1d-b8a6f99c0c2d" />
+
 ---
