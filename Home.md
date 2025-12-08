@@ -1,1 +1,38 @@
-Welcome to the web09-dopamine wiki!
+# 👥 도파민 팀 맴버
+
+<table>
+  <tr>
+    <td align="center">
+      <img src="https://avatars.githubusercontent.com/u/149791764?v=4" width="200px;" /><br />
+      <b>강다형</b><br/>
+      J003<br/>
+      <a href="https://github.com/yongaricode">GitHub</a>
+    </td>
+    <td align="center">
+      <img src="https://avatars.githubusercontent.com/u/43366461?v=4" width="200px;" /><br />
+      <b>이수진</b><br/>
+      J008<br/>
+      <a href="https://github.com/hungerbk">GitHub</a>
+    </td>
+    <td align="center">
+      <img src="https://avatars.githubusercontent.com/u/105052068?v=4" width="200px;" /><br />
+      <b>서성원</b><br/>
+      J134<br/>
+      <a href="https://github.com/seongwon030">GitHub</a>
+    </td>
+    <td align="center">
+      <img src="https://avatars.githubusercontent.com/u/93826604?v=4" width="200px;" /><br />
+      <b>이신욱</b><br/>
+      J198<br/>
+      <a href="https://github.com/defender737">GitHub</a>
+    </td>
+    <td align="center">
+      <img src="https://avatars.githubusercontent.com/u/76949011?v=4" width="200px;" /><br />
+      <b>김건우</b><br/>
+      J232<br/>
+      <a href="https://github.com/KimGeonWoo-p">GitHub</a>
+    </td>
+  </tr>
+</table>
+
+---
