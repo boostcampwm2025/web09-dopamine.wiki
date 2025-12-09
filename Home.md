@@ -5,7 +5,7 @@
     <td align="center">
       <img src="https://avatars.githubusercontent.com/u/149791764?v=4" width="200px;" /><br />
       <b>강다형</b><br/>
-      J003<br/>
+      J002<br/>
       <a href="https://github.com/yongaricode">GitHub</a>
     </td>
     <td align="center">
