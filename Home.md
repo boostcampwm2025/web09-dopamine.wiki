@@ -10,7 +10,7 @@
     </td>
     <td align="center">
       <img src="https://avatars.githubusercontent.com/u/43366461?v=4" width="200px;" /><br />
-      <b>이수진</b><br/>
+      <b>강보경</b><br/>
       J008<br/>
       <a href="https://github.com/hungerbk">GitHub</a>
     </td>
