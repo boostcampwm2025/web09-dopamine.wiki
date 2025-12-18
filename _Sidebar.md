@@ -7,7 +7,11 @@
 [[✅ PR 가이드|✅ PR 가이드]] <br/>
 
 ## 회의록
-[[✏️ 1주차|✏️ 1주차]] <br/>
+<details>
+  <summary>✏️ 1주차</summary>
+  [[1주차| 1주차]] <br/>
+
+</details>
 <details>
   <summary>✏️ 2주차</summary>
   [[2주차: Day1| 2주차: Day1]] <br/>
