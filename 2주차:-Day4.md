@@ -9,7 +9,7 @@
 
 
 
-## 2️⃣ 데모 준비
+## 2️⃣ 설문 조사 준비
 <details>
 <summary>GEMINI 질문 </summary>
         
