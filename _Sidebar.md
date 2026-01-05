@@ -10,6 +10,10 @@
 [[🔎 서비스의 목적|🔎 서비스의 목적]] <br/>
 [[📍 주요 기능|📍 주요 기능]] <br/>
 
+## 기술 로그
+[[Private Subnet + NAT Gatway 아키텍쳐|Private Subnet + NAT Gatway 아키텍쳐] <br/>
+
+
 ## 회의록
 <details>
   <summary>✏️ 1주차</summary>
