@@ -11,8 +11,7 @@
 [[📍 주요 기능|📍 주요 기능]] <br/>
 
 ## 기술 로그
-[[Private Subnet + NAT Gatway 아키텍쳐|Private Subnet + NAT Gatway 아키텍쳐] <br/>
-
+[[Private Subnet + NAT Gatway 아키텍쳐|Private Subnet + NAT Gatway 아키텍쳐]] <br/>
 
 ## 회의록
 <details>
