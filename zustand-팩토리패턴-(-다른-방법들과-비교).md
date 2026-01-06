@@ -76,7 +76,7 @@ if (!storeCache.has(issueId)) {
 ```
 
 - localStorage에서도 데이터 충돌을 방지한다
-- 
+
 
 
 ### 만약 팩토리 패턴이 아니라면?
