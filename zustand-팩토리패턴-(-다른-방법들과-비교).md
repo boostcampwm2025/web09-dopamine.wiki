@@ -93,9 +93,9 @@ useCardStack.getState().cardStack.push('card-A');
 // Issue B로 이동했는데 card-A가 보임
 ```
 
-### 다른 대안
+## 다른 방법
 
-1. useState 사용
+### 1. useState
 
 ```typescript
 const [cardStack, setCardStack] = useState<string[]>([]);
@@ -106,7 +106,7 @@ const [cardStack, setCardStack] = useState<string[]>([]);
 - 이슈별 독립적 관리 어려움
 - 여러 컴포넌트에서 접근하려면 props drilling이 일어남
 
-2. Context API 사용
+### 2. Context API
 
 - 이슈별 독립적 Context 생성이 복잡함
 - localStorage 수동 관리
