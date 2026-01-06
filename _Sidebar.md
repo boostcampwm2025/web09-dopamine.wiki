@@ -12,6 +12,7 @@
 
 ## 기술 로그
 [[Private Subnet + NAT Gatway 아키텍쳐|Private Subnet + NAT Gatway 아키텍쳐]] <br/>
+[Zustand 팩토리패턴(+다른 방법들과 비교)](https://github.com/boostcampwm2025/web09-dopamine/wiki/zustand-%ED%8C%A9%ED%86%A0%EB%A6%AC%ED%8C%A8%ED%84%B4-(-%EB%8B%A4%EB%A5%B8-%EB%B0%A9%EB%B2%95%EB%93%A4%EA%B3%BC-%EB%B9%84%EA%B5%90))
 
 ## 회의록
 <details>
