@@ -46,33 +46,24 @@ const createCategoryStore = (issueId: string) => {
 
 
 - `category-storage-{issueId}`
-
 - `idea-storage-{issueId}`
-
 - 각 이슈마다 새로운 key가 생성 → 데이터 무한 증가
 
 ### 2. 서버-클라이언트 데이터 불일치
 
-
 - localStorage의 데이터가 서버와 동기화되지 않음
-
 - 다른 사용자의 변경사항이 반영되지 않음
-
 - 새로고침 시에도 오래된 localStorage 데이터가 먼저 표시
-
   
 ### 3. 실시간 협업 불가
 
 - SSE로 받은 이벤트를 localStorage에 반영하는 추가 로직 필요
-
 - 상태 동기화 복잡도 증가
 
 ### 4. 캐시 관리의 어려움
 
 - 수동으로 캐시 무효화(invalidation) 처리 필요
-
 - stale 데이터 관리 기능 부재
-
 
 ## 해결: TanStack Query로 이관
 
