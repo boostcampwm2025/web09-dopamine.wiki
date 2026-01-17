@@ -1,5 +1,5 @@
 
-<img width="700" height="900" alt="Mermaid Chart - Create complex, visual diagrams with text -2026-01-17-172806" src="https://github.com/user-attachments/assets/6aadd762-dee9-4227-9703-ad3bada53636" />
+<img width="800" height="1000" alt="Mermaid Chart - Create complex, visual diagrams with text -2026-01-17-172806" src="https://github.com/user-attachments/assets/6aadd762-dee9-4227-9703-ad3bada53636" />
 
 
 ## 📌 Enums (열거형)
