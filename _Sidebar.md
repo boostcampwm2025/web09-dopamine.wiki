@@ -11,6 +11,7 @@
 [[📍 주요 기능|📍 주요 기능]] <br/>
 [[💯 기술적 완성도 지표|💯 기술적 완성도 지표]] <br/>
 [[📏 엣지 케이스|📏 엣지 케이스]] <br/>
+[[💾 ERD 문서|💾 ERD 문서]] <br/>
 [[📁 api 문서|📁 api 문서]] <br/>
 
 ## 데모 자료
@@ -28,8 +29,8 @@
 <details>
   <summary>✏️ 1주차</summary>
   [[1주차| 1주차]] <br/>
-
 </details>
+
 <details>
   <summary>✏️ 2주차</summary>
   [[2주차: Day1| 2주차: Day1]] <br/>
@@ -37,5 +38,22 @@
   [[2주차: Day3| 2주차: Day3]] <br/>
   [[2주차: Day4| 2주차: Day4]] <br/>
   [[2주차: Day5| 2주차: Day5]] <br/>
+</details>
 
+<details>
+  <summary>✏️ 3주차</summary>
+  [[3주차: Day1| 3주차: Day1]] <br/>
+  [[3주차: Day2| 3주차: Day2]] <br/>
+  [[3주차: Day3| 3주차: Day3]] <br/>
+  [[3주차: Day4| 3주차: Day4]] <br/>
+  [[3주차: Day5| 3주차: Day5]] <br/>
+</details>
+
+<details>
+  <summary>✏️ 4주차</summary>
+  [[4주차: Day1| 4주차: Day1]] <br/>
+  [[4주차: Day2| 4주차: Day2]] <br/>
+  [[4주차: Day3| 4주차: Day3]] <br/>
+  [[4주차: Day4| 4주차: Day4]] <br/>
+  [[4주차: Day5| 4주차: Day5]] <br/>
 </details>
