@@ -65,3 +65,30 @@
   [[4주차: Day4| 4주차: Day4]] <br/>
   [[4주차: Day5| 4주차: Day5]] <br/>
 </details>
+
+<details>
+  <summary>✏️ 5주차</summary>
+  [[5주차: Day1| 5주차: Day1]] <br/>
+  [[5주차: Day2| 5주차: Day2]] <br/>
+  [[5주차: Day3| 5주차: Day3]] <br/>
+  [[5주차: Day4| 5주차: Day4]] <br/>
+  [[5주차: Day5| 5주차: Day5]] <br/>
+</details>
+
+<details>
+  <summary>✏️ 6주차</summary>
+  [[6주차: Day1| 6주차: Day1]] <br/>
+  [[6주차: Day2| 6주차: Day2]] <br/>
+  [[6주차: Day3| 6주차: Day3]] <br/>
+  [[6주차: Day4| 6주차: Day4]] <br/>
+  [[6주차: Day5| 6주차: Day5]] <br/>
+</details>
+
+<details>
+  <summary>✏️ 7주차</summary>
+  [[7주차: Day1| 7주차: Day1]] <br/>
+  [[7주차: Day2| 7주차: Day2]] <br/>
+  [[7주차: Day3| 7주차: Day3]] <br/>
+  [[7주차: Day4| 7주차: Day4]] <br/>
+  [[7주차: Day5| 7주차: Day5]] <br/>
+</details>
