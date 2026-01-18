@@ -43,6 +43,11 @@
 </details>
 
 <details>
+  <summary>✏️ 인터미션 기간</summary>
+  [[회의록| 회의록]] <br/>
+</details>
+
+<details>
   <summary>✏️ 3주차</summary>
   [[3주차: Day1| 3주차: Day1]] <br/>
   [[3주차: Day2| 3주차: Day2]] <br/>
