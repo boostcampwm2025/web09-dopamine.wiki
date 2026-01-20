@@ -47,3 +47,5 @@
   </tr>
 </table>
 
+## 주간 타임 테이블
+![주간 타임 테이블](https://github.com/user-attachments/assets/17e17fab-ccf2-46a1-8add-13b1dce5700a)
