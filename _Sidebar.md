@@ -26,6 +26,7 @@
 [Zustand 팩토리패턴(+다른 방법들과 비교)](https://github.com/boostcampwm2025/web09-dopamine/wiki/zustand-%ED%8C%A9%ED%86%A0%EB%A6%AC%ED%8C%A8%ED%84%B4-(-%EB%8B%A4%EB%A5%B8-%EB%B0%A9%EB%B2%95%EB%93%A4%EA%B3%BC-%EB%B9%84%EA%B5%90))<br/>
 [AABB 충돌감지 알고리즘](https://github.com/boostcampwm2025/web09-dopamine/wiki/AABB-(Axis%E2%80%90Aligned-Bounding-Box)-%EC%B6%A9%EB%8F%8C-%EA%B0%90%EC%A7%80)<br/>
 [zustand->tanstack으로 마이그레이션](https://github.com/boostcampwm2025/web09-dopamine/wiki/%EC%83%81%ED%83%9C-%EA%B4%80%EB%A6%AC-%EB%A7%88%EC%9D%B4%EA%B7%B8%EB%A0%88%EC%9D%B4%EC%85%98:-Zustand-%E2%86%92-TanStack-Query)
+[[아이디어 카테고리화 AI 모델 결정]]
 
 ## 회의록
 <details>
