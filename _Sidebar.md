@@ -26,7 +26,8 @@
 [[zustand 팩토리패턴 ( 다른 방법들과 비교)]]<br/>
 [[AABB (Axis‐Aligned Bounding Box) 충돌 감지]]<br/>
 [zustand->tanstack으로 마이그레이션](https://github.com/boostcampwm2025/web09-dopamine/wiki/%EC%83%81%ED%83%9C-%EA%B4%80%EB%A6%AC-%EB%A7%88%EC%9D%B4%EA%B7%B8%EB%A0%88%EC%9D%B4%EC%85%98:-Zustand-%E2%86%92-TanStack-Query)<br/>
-[[아이디어 카테고리화 AI 설계 과정]]
+[[아이디어 카테고리화 AI 설계 과정]]<br/>
+[[GitHub 소셜 로그인 연동 시 refresh_token_expires_in 에러 해결]]
 
 ## 회의록
 <details>
