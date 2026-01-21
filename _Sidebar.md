@@ -27,7 +27,8 @@
 [[AABB (Axis‐Aligned Bounding Box) 충돌 감지]]<br/>
 [[상태 관리 마이그레이션: Zustand → TanStack]]<br/>
 [[아이디어 카테고리화 AI 설계 과정]]<br/>
-[[GitHub 소셜 로그인 연동 에러]]
+[[GitHub 소셜 로그인 연동 에러]]<br/>
+[[이슈 맵 노드 하이라이팅: 인접 리스트와 BFS 활용]]
 
 ## 회의록
 <details>
