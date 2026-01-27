@@ -57,6 +57,6 @@
 - 댓글 컴포넌트에 `position:absolute` 속성 적용, 아이디어 카드에 `position:relative` 속성 적용
 - 별다른 동기화 로직 없이 댓글 컴포넌트가 아이디어 카드를 따라다님
 
-<img width="620" height="388" alt="스크린샷 2026-01-28 오전 3 14 36" src="https://github.com/user-attachments/assets/0d59a096-b994-472f-87f1-2055ae4205e0" />
+[<img width="620" height="388" alt="스크린샷 2026-01-28 오전 3 14 36" src="https://github.com/user-attachments/assets/0d59a096-b994-472f-87f1-2055ae4205e0" />](https://github.com/user-attachments/assets/8387d273-14f0-417d-8ea2-2bcca76e1c3f)
 
 
