@@ -1,4 +1,8 @@
 ## 문제 상황
+
+<img width="631" height="389" alt="스크린샷 2026-01-28 오전 3 13 47" src="https://github.com/user-attachments/assets/7acc5fc3-3af8-42bd-909d-eb04f831e523" />
+
+
 - 카테고리(Category) 내부에 위치한 아이디어 카드에서 댓글 컴포넌트를 열었을 때, Stacking Context(쌓임 맥락) 문제로 인해 댓글 창이 이웃한 다른 카테고리 영역 밑으로 가려지는 현상 발생
 - DOM 구조상 `카테고리 > 아이디어 카드 > 댓글 컴포넌트` 순서로 중첩되어 있음. 
 - 부모 요소인 카테고리가 생성한 Stacking Context 내에 갇혀 있기 때문에, 자식인 댓글 컴포넌트의 `z-index`를 아무리 높여도 이웃한(형제 레벨의) 다른 카테고리보다 위로 올라올 수 없음.
@@ -52,5 +56,7 @@
 - 기존에 CommentLayer에 렌더하던 댓글 컴포넌트를 다시 아이디어 카드 안에서 렌더링되도록 수정
 - 댓글 컴포넌트에 `position:absolute` 속성 적용, 아이디어 카드에 `position:relative` 속성 적용
 - 별다른 동기화 로직 없이 댓글 컴포넌트가 아이디어 카드를 따라다님
+
+<img width="620" height="388" alt="스크린샷 2026-01-28 오전 3 14 36" src="https://github.com/user-attachments/assets/0d59a096-b994-472f-87f1-2055ae4205e0" />
 
 
