@@ -28,8 +28,10 @@
 [[기술 스택 선정 배경]] <br/>
 [[실시간 통신 방식 선택: SSE vs WebSocket]] <br/>
 [[서비스 경로 설계]] <br/>
+[[상태 관리 마이그레이션: Zustand → TanStack]]<br/>
 [[Redis 제거에 대한 기술적 판단]] <br/>
 [[NextAuth를 활용한 OAuth 설계]] <br/>
+[[아이디어 카테고리화 AI 설계 과정]]<br/>
 
 ## 기술 로그
 [[Private Subnet + NAT Gatway 아키텍쳐|Private Subnet + NAT Gatway 아키텍쳐]] <br/>
