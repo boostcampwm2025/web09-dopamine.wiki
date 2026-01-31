@@ -1,207 +1,224 @@
+<img width="800" alt="Model Mapping Triangle Flow-2026-01-31-051049" src="https://github.com/user-attachments/assets/6b0e80fa-85ab-4176-8eed-825778db376c" />
 
-<img width="800" height="1000" alt="Mermaid Chart - Create complex, visual diagrams with text -2026-01-17-172806" src="https://github.com/user-attachments/assets/6aadd762-dee9-4227-9703-ad3bada53636" />
+---
 
+## Enums (열거형)
 
-## 📌 Enums (열거형)
+*   **IssueStatus**: 이슈 진행 상태 (BRAINSTORMING, CATEGORIZE, VOTE, SELECT, CLOSE)
+*   **VoteType**: 투표 유형 (AGREE, DISAGREE)
+*   **IssueRole**: 이슈 내 역할 (OWNER, MEMBER)
 
-- 데이터베이스에서 사용되는 열거형 타입 정의
+| Enum Name | Values | Description |
+| :--- | :--- | :--- |
+| **IssueStatus** | BRAINSTORMING, CATEGORIZE, VOTE, SELECT, CLOSE | 이슈 진행 상태 |
+| **VoteType** | AGREE, DISAGREE | 투표 유형 |
+| **IssueRole** | OWNER, MEMBER | 이슈 내 역할 |
 
-Enum Name | Values | Description
--- | -- | --
-IssueStatus | BRAINSTORMING, CATEGORIZE, VOTE, SELECT, CLOSE | 이슈의 진행 상태
-VoteType | AGREE, DISAGREE | 투표 유형 (찬성/반대)
-IssueRole | OWNER, MEMBER | 이슈 내 참여자의 역할
+## Modules (테이블 명세)
 
-## 🏗 Models (테이블 명세)
-### 1. User (사용자)
-- Table Name: users
-- Description: 서비스 사용자 정보
+### 1. User (users)
 
-Field (Logical) | Column (Physical) | Type | Attributes | Description
--- | -- | -- | -- | --
-id | id | Char(36) | PK, UUID | 사용자 고유 ID
-email | email | VarChar(255) | Unique, Nullable | 이메일 주소
-name | name | VarChar(30) | Nullable | 사용자 실명
-displayName | display_name | VarChar(30) | Nullable | 표시 이름 (닉네임)
-provider | provider | VarChar(30) | Nullable | 소셜 로그인 제공자
-avatarUrl | avatar_url | VarChar(2048) | Nullable | 프로필 이미지 URL
-createdAt | created_at | DateTime | Default(now) | 생성일
-updatedAt | updated_at | DateTime | UpdatedAt | 수정일
-deletedAt | deleted_at | DateTime | Nullable | 삭제일 (Soft Delete)
+*   **Table Name**: users
+*   **Description**: 서비스 사용자 정보
 
-### 2. Project (프로젝트)
-- Table Name: projects
-- Description: 사용자가 생성한 프로젝트
+| Field (Logical) | Column (Physical) | Type | Attributes | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| id | id | Char(36) | PK | 사용자 고유 ID (UUID) |
+| name | name | VarChar(30) | | 사용자 이름 |
+| email | email | VarChar(255) | Unique | 이메일 주소 |
+| emailVerified | email_verified | DateTime | | 이메일 인증 일시 |
+| image | avatar_url | VarChar(2048) | | 프로필 이미지 URL |
+| displayName | display_name | VarChar(30) | | 표시용 닉네임 |
+| provider | provider | VarChar(30) | | 로그인 제공자 (Google, etc.) |
+| createdAt | created_at | DateTime | Default(now) | 생성 일시 |
+| updatedAt | updated_at | DateTime | UpdatedAt | 수정 일시 |
+| deletedAt | deleted_at | DateTime | | 삭제 일시 (Soft Delete) |
 
-Field (Logical) | Column (Physical) | Type | Attributes | Description
--- | -- | -- | -- | --
-id | id | Char(36) | PK, UUID | 프로젝트 고유 ID
-ownerId | owner_id | Char(36) | FK | 프로젝트 소유자 (users.id)
-title | title | VarChar(255) | Required | 프로젝트 제목
-description | description | Text | Nullable | 프로젝트 설명
-createdAt | created_at | DateTime | Default(now) | 생성일
-updatedAt | updated_at | DateTime | UpdatedAt | 수정일
-deletedAt | deleted_at | DateTime | Nullable | 삭제일 (Soft Delete)
+### 2. Account (accounts)
 
-### 3. ProjectMember (프로젝트 멤버)
-- Table Name: project_members
-- Description: 프로젝트에 소속된 멤버
+*   **Table Name**: accounts
+*   **Description**: OAuth 인증 계정 정보
 
-Field (Logical) | Column (Physical) | Type | Attributes | Description
--- | -- | -- | -- | --
-id | id | Char(36) | PK, UUID | 멤버십 고유 ID
-userId | user_id | Char(36) | FK | 사용자 ID (users.id)
-projectId | project_id | Char(36) | FK | 프로젝트 ID (projects.id)
-createdAt | created_at | DateTime | Default(now) | 생성일
-updatedAt | updated_at | DateTime | UpdatedAt | 수정일
-deletedAt | deleted_at | DateTime | Nullable | 삭제일 (Soft Delete)
+| Field (Logical) | Column (Physical) | Type | Attributes | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| id | id | Char(36) | PK | 계정 고유 ID |
+| userId | user_id | Char(36) | FK | 연결된 사용자 ID |
+| type | type | String | | 계정 유형 |
+| provider | provider | String | | 제공자 |
+| providerAccountId| provider_account_id| String | | 제공자 측 계정 ID |
+| refreshToken | refresh_token | Text | | 리프레시 토큰 |
+| accessToken | access_token | Text | | 액세스 토큰 |
 
-### 4. Topic (토픽)
-- Table Name: topics
-- Description: 프로젝트 내의 대주제
+### 3. Session (sessions)
 
-Field (Logical) | Column (Physical) | Type | Attributes | Description
--- | -- | -- | -- | --
-id | id | Char(36) | PK, UUID | 토픽 고유 ID
-projectId | project_id | Char(36) | FK | 프로젝트 ID (projects.id)
-title | title | VarChar(255) | Required | 토픽 제목
-createdAt | created_at | DateTime | Default(now) | 생성일
-updatedAt | updated_at | DateTime | UpdatedAt | 수정일
-deletedAt | deleted_at | DateTime | Nullable | 삭제일 (Soft Delete)
+*   **Table Name**: sessions
+*   **Description**: 사용자 세션 정보
 
-### 5. Issue (이슈)
-- Table Name: issues
-- Description: 토픽 하위의 구체적인 안건
+| Field (Logical) | Column (Physical) | Type | Attributes | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| id | id | Char(36) | PK | 세션 ID |
+| sessionToken | session_token | String | Unique | 세션 토큰 |
+| userId | user_id | Char(36) | FK | 세션 사용자 ID |
+| expires | expires | DateTime | | 만료 일시 |
 
-Field (Logical) | Column (Physical) | Type | Attributes | Description
--- | -- | -- | -- | --
-id | id | Char(36) | PK, UUID | 이슈 고유 ID
-topicId | topic_id | Char(36) | FK, Nullable | 토픽 ID (topics.id)
-title | title | VarChar(255) | Required | 이슈 제목
-status | status | IssueStatus | Default(BRAINSTORMING) | 이슈 상태
-closedAt | closed_at | DateTime | Nullable | 이슈 종료일
-createdAt | created_at | DateTime | Default(now) | 생성일
-updatedAt | updated_at | DateTime | UpdatedAt | 수정일
-deletedAt | deleted_at | DateTime | Nullable | 삭제일 (Soft Delete)
+### 4. Project (projects)
 
-### 6. IssueMember (이슈 멤버)
-- Table Name: issue_members
-- Description: 이슈에 참여하는 멤버 및 역할
+*   **Table Name**: projects
+*   **Description**: 프로젝트(워크스페이스) 정보
 
-Field (Logical) | Column (Physical) | Type | Attributes | Description
--- | -- | -- | -- | --
-id | id | Char(36) | PK, UUID | 멤버십 고유 ID
-issueId | issue_id | Char(36) | FK | 이슈 ID (issues.id)
-userId | user_id | Char(36) | FK | 사용자 ID (users.id)
-role | role | IssueRole | Default(MEMBER) | 참여 역할
-createdAt | created_at | DateTime | Default(now) | 생성일
-updatedAt | updated_at | DateTime | UpdatedAt | 수정일
-deletedAt | deleted_at | DateTime | Nullable | 삭제일 (Soft Delete)
+| Field (Logical) | Column (Physical) | Type | Attributes | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| id | id | Char(36) | PK | 프로젝트 ID |
+| ownerId | owner_id | Char(36) | FK | 소유자 User ID |
+| title | title | VarChar(255) | | 프로젝트 제목 |
+| description | description | Text | | 프로젝트 설명 |
+| createdAt | created_at | DateTime | Default(now) | 생성 일시 |
+| updatedAt | updated_at | DateTime | UpdatedAt | 수정 일시 |
 
-### 7. IssueConnection (이슈 연결)
-- Table Name: issue_connections
-- Description: 이슈 간의 관계 정의 (Self-Relation)
+### 5. ProjectMember (project_members)
 
-Field (Logical) | Column (Physical) | Type | Attributes | Description
--- | -- | -- | -- | --
-id | id | Char(36) | PK, UUID | 연결 고유 ID
-issueAId | issue_a_id | Char(36) | FK | 연결된 이슈 A (issues.id)
-issueBId | issue_b_id | Char(36) | FK | 연결된 이슈 B (issues.id)
-createdAt | created_at | DateTime | Default(now) | 생성일
-updatedAt | updated_at | DateTime | UpdatedAt | 수정일
-deletedAt | deleted_at | DateTime | Nullable | 삭제일 (Soft Delete)
+*   **Table Name**: project_members
+*   **Description**: 프로젝트 멤버십 매핑 (N:M)
 
-### 8. Category (카테고리)
-- Table Name: categories
-- Description: 이슈 내 아이디어 분류를 위한 카테고리
+| Field (Logical) | Column (Physical) | Type | Attributes | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| id | id | Char(36) | PK | 멤버십 ID |
+| userId | user_id | Char(36) | FK | 사용자 ID |
+| projectId | project_id | Char(36) | FK | 프로젝트 ID |
 
-Field (Logical) | Column (Physical) | Type | Attributes | Description
--- | -- | -- | -- | --
-id | id | Char(36) | PK, UUID | 카테고리 고유 ID
-issueId | issue_id | Char(36) | FK | 이슈 ID (issues.id)
-title | title | VarChar(255) | Required | 카테고리 명
-positionX | position_x | Float | Nullable | 시각화 X 좌표
-positionY | position_y | Float | Nullable | 시각화 Y 좌표
-width | width | Float | Nullable | 시각화 너비
-height | height | Float | Nullable | 시각화 높이
-createdAt | created_at | DateTime | Default(now) | 생성일
-updatedAt | updated_at | DateTime | UpdatedAt | 수정일
-deletedAt | deleted_at | DateTime | Nullable | 삭제일 (Soft Delete)
+### 6. Topic (topics)
 
-### 9. Idea (아이디어)
-- Table Name: ideas
-- Description: 이슈에 대해 등록된 아이디어
+*   **Table Name**: topics
+*   **Description**: 프로젝트 내 주제 그룹
 
-Field (Logical) | Column (Physical) | Type | Attributes | Description
--- | -- | -- | -- | --
-id | id | Char(36) | PK, UUID | 아이디어 고유 ID
-issueId | issue_id | Char(36) | FK | 이슈 ID (issues.id)
-userId | user_id | Char(36) | FK | 작성자 ID (users.id)
-categoryId | category_id | Char(36) | FK, Nullable | 카테고리 ID (categories.id)
-content | content | Text | Required | 아이디어 내용
-positionX | position_x | Float | Nullable | 시각화 X 좌표
-positionY | position_y | Float | Nullable | 시각화 Y 좌표
-agreeCount | agreeCount | Int | Default(0) | 찬성 수
-disagreeCount | disagreeCount | Int | Default(0) | 반대 수
-isSelected | is_selected | Boolean | Default(false) | 최종 선정 여부
-createdAt | created_at | DateTime | Default(now) | 생성일
-updatedAt | updated_at | DateTime | UpdatedAt | 수정일
-deletedAt | deleted_at | DateTime | Nullable | 삭제일 (Soft Delete)
+| Field (Logical) | Column (Physical) | Type | Attributes | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| id | id | Char(36) | PK | 토픽 ID |
+| projectId | project_id | Char(36) | FK | 속한 프로젝트 ID |
+| title | title | VarChar(255) | | 토픽 제목 |
 
-### 10. Comment (댓글)
-- Table Name: comments
-- Description: 아이디어에 대한 댓글
+### 7. Issue (issues)
 
-Field (Logical) | Column (Physical) | Type | Attributes | Description
--- | -- | -- | -- | --
-id | id | Char(36) | PK, UUID | 댓글 고유 ID
-ideaId | idea_id | Char(36) | FK | 아이디어 ID (ideas.id)
-userId | user_id | Char(36) | FK | 작성자 ID (users.id)
-content | content | Text | Required | 댓글 내용
-createdAt | created_at | DateTime | Default(now) | 생성일
-updatedAt | updated_at | DateTime | UpdatedAt | 수정일
-deletedAt | deleted_at | DateTime | Nullable | 삭제일 (Soft Delete)
+*   **Table Name**: issues
+*   **Description**: 개별 논의 이슈
 
-### 11. Vote (투표)
-- Table Name: votes
-- Description: 아이디어에 대한 투표 기록
+| Field (Logical) | Column (Physical) | Type | Attributes | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| id | id | Char(36) | PK | 이슈 ID |
+| topicId | topic_id | Char(36) | FK | 연결된 토픽 ID |
+| title | title | VarChar(255) | | 이슈 제목 |
+| status | status | Enum | Default(BRAINSTORMING) | 이슈 상태 |
+| closedAt | closed_at | DateTime | | 종료 일시 |
 
-Field (Logical) | Column (Physical) | Type | Attributes | Description
--- | -- | -- | -- | --
-id | id | Char(36) | PK, UUID | 투표 고유 ID
-ideaId | idea_id | Char(36) | FK | 아이디어 ID (ideas.id)
-userId | user_id | Char(36) | FK | 투표자 ID (users.id)
-type | type | VoteType | Required | 투표 유형 (AGREE/DISAGREE)
-createdAt | created_at | DateTime | Default(now) | 생성일
-updatedAt | updated_at | DateTime | UpdatedAt | 수정일
-deletedAt | deleted_at | DateTime | Nullable | 삭제일 (Soft Delete)
+### 8. IssueMember (issue_members)
 
-### 12. Report (보고서)
-- Table Name: reports
-- Description: 이슈 종료 후 생성되는 보고서
+*   **Table Name**: issue_members
+*   **Description**: 이슈 참여자 정보
 
-Field (Logical) | Column (Physical) | Type | Attributes | Description
--- | -- | -- | -- | --
-id | id | Char(36) | PK, UUID | 보고서 고유 ID
-issueId | issue_id | Char(36) | FK | 관련 이슈 ID (issues.id)
-selectedIdeaId | selected_idea_id | Char(36) | FK, Nullable | 선정된 아이디어 ID (ideas.id)
-memo | memo | Text | Nullable | 추가 메모
-createdAt | created_at | DateTime | Default(now) | 생성일
-updatedAt | updated_at | DateTime | UpdatedAt | 수정일
-deletedAt | deleted_at | DateTime | Nullable | 삭제일 (Soft Delete)
+| Field (Logical) | Column (Physical) | Type | Attributes | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| id | id | Char(36) | PK | 참여 ID |
+| issueId | issue_id | Char(36) | FK | 이슈 ID |
+| userId | user_id | Char(36) | FK | 사용자 ID |
+| nickname | nickname | VarChar(30) | | 이슈 내 닉네임 |
+| role | role | Enum | Default(MEMBER) | 참여 역할 |
 
-### 13. WordCloud (워드클라우드)
-- Table Name: word_clouds
-- Description: 보고서 내 키워드 분석 데이터
+### 9. Idea (ideas)
 
-Field (Logical) | Column (Physical) | Type | Attributes | Description
--- | -- | -- | -- | --
-id | id | Char(36) | PK, UUID | 워드클라우드 ID
-reportId | report_id | Char(36) | FK | 보고서 ID (reports.id)
-word | word | VarChar(255) | Required | 단어 (키워드)
-count | count | Int | Nullable | 빈도수
-createdAt | created_at | DateTime | Default(now) | 생성일
-updatedAt | updated_at | DateTime | UpdatedAt | 수정일
-deletedAt | deleted_at | DateTime | Nullable | 삭제일 (Soft Delete)
+*   **Table Name**: ideas
+*   **Description**: 이슈 내 아이디어/의견
 
+| Field (Logical) | Column (Physical) | Type | Attributes | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| id | id | Char(36) | PK | 아이디어 ID |
+| issueId | issue_id | Char(36) | FK | 속한 이슈 ID |
+| userId | user_id | Char(36) | FK | 작성자 ID |
+| categoryId | category_id | Char(36) | FK | 카테고리 ID |
+| content | content | Text | | 내용 |
+| agreeCount | agreeCount | Int | Default(0) | 찬성 수 |
+| disagreeCount| disagreeCount | Int | Default(0) | 반대 수 |
+| isSelected | is_selected | Boolean | Default(false) | 채택 여부 |
 
+### 10. Vote (votes)
+
+*   **Table Name**: votes
+*   **Description**: 아이디어에 대한 투표
+
+| Field (Logical) | Column (Physical) | Type | Attributes | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| id | id | Char(36) | PK | 투표 ID |
+| ideaId | idea_id | Char(36) | FK | 대상 아이디어 ID |
+| userId | user_id | Char(36) | FK | 투표자 ID |
+| type | type | Enum | | 투표 유형 (찬/반) |
+
+### 11. Comment (comments)
+
+*   **Table Name**: comments
+*   **Description**: 아이디어에 대한 댓글
+
+| Field (Logical) | Column (Physical) | Type | Attributes | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| id | id | Char(36) | PK | 댓글 ID |
+| ideaId | idea_id | Char(36) | FK | 대상 아이디어 ID |
+| userId | user_id | Char(36) | FK | 작성자 ID |
+| content | content | Text | | 댓글 내용 |
+
+### 12. Category (categories)
+
+*   **Table Name**: categories
+*   **Description**: 아이디어 분류 카테고리
+
+| Field (Logical) | Column (Physical) | Type | Attributes | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| id | id | Char(36) | PK | 카테고리 ID |
+| issueId | issue_id | Char(36) | FK | 속한 이슈 ID |
+| title | title | VarChar(255) | | 카테고리명 |
+
+### 13. Report (reports)
+
+*   **Table Name**: reports
+*   **Description**: 이슈 결과 리포트
+
+| Field (Logical) | Column (Physical) | Type | Attributes | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| id | id | Char(36) | PK | 리포트 ID |
+| issueId | issue_id | Char(36) | FK | 대상 이슈 ID |
+| selectedIdeaId| selected_idea_id| Char(36)| FK | 최종 선정된 아이디어 |
+| memo | memo | Text | | 메모/요약 |
+
+### 14. WordCloud (word_clouds)
+
+*   **Table Name**: word_clouds
+*   **Description**: 리포트용 워드클라우드 데이터
+
+| Field (Logical) | Column (Physical) | Type | Attributes | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| id | id | Char(36) | PK | ID |
+| reportId | report_id | Char(36) | FK | 리포트 ID |
+| word | word | VarChar(255) | | 단어 |
+| count | count | Int | | 빈도수 |
+
+### 15. IssueNode (issue_nodes)
+
+*   **Table Name**: issue_nodes
+*   **Description**: 이슈의 그래프 노드 시각화 정보
+
+| Field (Logical) | Column (Physical) | Type | Attributes | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| id | id | Char(36) | PK | 노드 ID |
+| issueId | issue_id | Char(36) | FK, Unique | 연결된 이슈 ID |
+| positionX | position_x | Float | | X 좌표 |
+| positionY | position_y | Float | | Y 좌표 |
+
+### 16. IssueConnection (issue_connections)
+
+*   **Table Name**: issue_connections
+*   **Description**: 이슈 간의 연결 선(Edge) 정보
+
+| Field (Logical) | Column (Physical) | Type | Attributes | Description |
+| :--- | :--- | :--- | :--- | :--- |
+| id | id | Char(36) | PK | 연결 ID |
+| sourceIssueId | source_issue_id | Char(36) | FK | 시작 이슈 |
+| targetIssueId | target_issue_id | Char(36) | FK | 도착 이슈 |
+| sourceHandle | source_handle | VarChar(20) | | 시작점 핸들 |
+| targetHandle | target_handle | VarChar(20) | | 도착점 핸들 |
