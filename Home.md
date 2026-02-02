@@ -1,7 +1,7 @@
 # Web09 Dopamine
 > Web09 팀 도파민의 위키입니다! 프로젝트 진행 과정에서의 논의, 결정 사항, 회의 기록을 한눈에 확인할 수 있습니다.
 
-<h2 id="Murphy 소개">Murphy 서비스 소개 </h1>
+<h2 id="Murphy 소개">Murphy 서비스 소개 </h2>
 <img width="1000" height="300" alt="image" src="https://github.com/user-attachments/assets/5217fb92-9e0a-4ae3-b5f1-e31ce7ee8714" />
 
 <div align="center" >
