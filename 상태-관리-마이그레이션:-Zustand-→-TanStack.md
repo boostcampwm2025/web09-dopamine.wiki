@@ -184,6 +184,82 @@ export function useCategoryOperations(issueId: string, ideas, scale) {
 
 ---
 
+## 트러블슈팅: 이관 도중 AI 구조화 직후 빈 화면
+
+### 증상
+
+카테고리 조회를 TanStack Query로 옮긴 직후, AI 구조화 버튼을 누르면 구조화는 성공(카테고리 생성 완료)하는데 **캔버스에 카테고리도 아이디어도 보이지 않는 빈 화면**이 떴습니다.
+
+### 원인: 쓰는 곳과 읽는 곳이 달랐다
+
+이관을 한 번에 끝내지 않고 훅 단위로 옮기다 보니, 한동안 카테고리의 **읽기와 쓰기가 서로 다른 저장소**를 보고 있었습니다.
+
+| 경로 | 저장소 |
+| --- | --- |
+| 화면 렌더링 (`useCategoryOperations` → `useCategoryQuery`) | TanStack Query 캐시 |
+| AI 구조화 결과 반영 (`useAIStructuring` → `setCategories`) | Zustand 스토어 **(미이관)** |
+
+AI 구조화가 끝나면 `useAIStructuring`은 두 가지를 했습니다.
+
+```typescript
+// 1. 새로 생성된 카테고리를 Zustand에 저장 → 화면은 이 값을 읽지 않음
+setCategories(nextCategories);
+
+// 2. 모든 아이디어에 새 카테고리 id를 배정
+const updatedIdeas = ideas.map((idea) => ({
+  ...idea,
+  categoryId: ideaCategoryMap[idea.id] ?? null,
+  position: null,
+}));
+setIdeas(updatedIdeas);
+```
+
+그리고 화면은 아이디어를 이렇게 그렸습니다.
+
+```tsx
+// 카테고리 안의 아이디어: Query 캐시에 있는 카테고리 기준
+{categories.map((category) => {
+  const categoryIdeas = ideas.filter((idea) => idea.categoryId === category.id);
+  // ...
+})}
+
+// 자유 배치 아이디어: categoryId가 null인 것만
+{ideas.filter((idea) => idea.categoryId === null).map(/* ... */)}
+```
+
+결과적으로:
+
+1. Query 캐시에는 **구조화 이전의 카테고리 목록**이 그대로 남아 있음 → 새 카테고리가 렌더링되지 않음
+2. 아이디어는 전부 **새 카테고리 id**를 받음 → 캐시에 있는 어떤 카테고리와도 id가 맞지 않음
+3. 동시에 `categoryId`가 null이 아니므로 **자유 배치 아이디어에도 해당하지 않음**
+
+아이디어가 그려질 수 있는 두 경로에서 모두 빠지면서 화면이 비었습니다. 데이터는 서버에 정상 저장돼 있었고, 화면이 읽는 캐시만 갱신되지 않은 상태였습니다.
+
+### 해결
+
+AI 구조화 결과를 Zustand에 직접 쓰는 대신, 카테고리 쿼리를 무효화해 서버에서 다시 가져오도록 바꿨습니다.
+
+```typescript
+// Before
+setCategories(nextCategories);
+
+// After: TanStack Query 캐시 갱신 → 서버에서 최신 카테고리 데이터 fetch
+await queryClient.invalidateQueries({ queryKey: ['issues', issueId, 'categories'] });
+```
+
+이후 후속 작업으로 경로를 하나로 정리했습니다.
+
+- AI 구조화 완료 시 SSE로 브로드캐스트해, **다른 참여자의 화면도 같은 `invalidateQueries` 경로**로 갱신
+- 더 이상 쓰는 곳이 없는 `use-category-store.ts`를 삭제해, 카테고리 서버 데이터를 쓸 수 있는 경로 자체를 제거
+
+### 배운 점
+
+저장소를 옮길 때는 **읽는 쪽만 옮기면 안 되고, 그 데이터를 쓰는 모든 경로를 함께 옮겨야** 합니다. 이번에는 조회 훅을 이관하면서 `setCategories`를 호출하는 다른 훅(`useAIStructuring`)을 놓쳤습니다. 이관 전에 기존 스토어의 setter를 호출하는 곳을 모두 찾아 목록으로 만들고, 목록이 빌 때까지 스토어를 지우지 않는 순서로 진행했어야 했습니다.
+
+  
+
+---
+
   
 
 ## 이관 결과
